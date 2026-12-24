@@ -1,0 +1,185 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+body {
+  background: #f5f2e9;
+  color: #1f2937;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  min-height: 100vh;
+}
+
+.panel {
+  background: #fcfaf5;
+  border-right: 1px solid #dfd8c8;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+  max-height: 100vh;
+}
+
+h1 {
+  font-size: 1.35rem;
+  color: #1e3a8a;
+}
+
+.subtitle {
+  font-size: 0.85rem;
+  color: #6b7280;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #374151;
+}
+
+input[type="text"],
+input[type="number"],
+select {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #111827;
+  font-size: 0.9rem;
+}
+
+input::placeholder {
+  color: #c7cbd1;
+  font-style: italic;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.badge {
+  font-size: 0.7rem;
+  padding: 1px 6px;
+  border-radius: 10px;
+  color: #fff;
+  margin-left: 4px;
+}
+.badge.blue { background: #2563eb; }
+.badge.red { background: #dc2626; }
+
+.keypad {
+  background: #f3efe4;
+  border: 1px solid #e2dac9;
+  border-radius: 8px;
+  padding: 8px;
+}
+
+.keypad-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #4b5563;
+  margin-bottom: 6px;
+}
+
+.keypad-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+}
+
+.keypad-grid button {
+  padding: 5px 2px;
+  font-size: 0.78rem;
+  border: 1px solid #d6cfc0;
+  border-radius: 4px;
+  background: #fff;
+  color: #1f2937;
+  cursor: pointer;
+}
+
+.keypad-grid button:hover {
+  background: #e0e7ff;
+  border-color: #6366f1;
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  margin-top: 4px;
+}
+
+.param-options {
+  background: #f3efe4;
+  padding: 8px;
+  border-radius: 6px;
+  margin-top: 6px;
+}
+
+.primary-btn {
+  padding: 10px;
+  background: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.primary-btn:hover {
+  background: #1d4ed8;
+}
+
+.df-box {
+  background: #f3efe4;
+  border: 1px solid #dfd8c8;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 0.82rem;
+}
+
+.df-box h2 {
+  font-size: 0.92rem;
+  margin-bottom: 6px;
+  color: #1e3a8a;
+}
+
+.df-box ul {
+  margin-top: 6px;
+  padding-left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.chart-area {
+  padding: 14px;
+  background: #faf8f2;
+  display: flex;
+}
+
+#chart {
+  width: 100%;
+  height: calc(100vh - 28px);
+  background: #ffffff;
+  border: 1px solid #dfd8c8;
+  border-radius: 8px;
+}

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YARDJOUMA courbe</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/mathjs@13/lib/browser/math.js"></script>
+    <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  </head>
+  <body>
+    <main class="layout">
+      <aside class="panel">
+        <h1>YARDJOUMA courbe</h1>
+        <p class="subtitle">Fonctions, arcs paramétrés, asymptotes &amp; papier millimétré</p>
+
+        <div class="field">
+          <label for="mode">Mode</label>
+          <select id="mode">
+            <option value="function">Fonctions y = f(x) &amp; g(x)</option>
+            <option value="param">Arc paramétré (x(t), y(t))</option>
+          </select>
+        </div>
+
+        <div class="keypad">
+          <p class="keypad-title">Fonctions particulières</p>
+          <div class="keypad-grid">
+            <button type="button" data-insert="cos(">cos</button>
+            <button type="button" data-insert="sin(">sin</button>
+            <button type="button" data-insert="tan(">tan</button>
+            <button type="button" data-insert="acos(">acos</button>
+            <button type="button" data-insert="asin(">asin</button>
+            <button type="button" data-insert="atan(">atan</button>
+
+            <button type="button" data-insert="cosh(">cosh</button>
+            <button type="button" data-insert="sinh(">sinh</button>
+            <button type="button" data-insert="tanh(">tanh</button>
+            <button type="button" data-insert="acosh(">acosh</button>
+            <button type="button" data-insert="asinh(">asinh</button>
+            <button type="button" data-insert="atanh(">atanh</button>
+
+            <button type="button" data-insert="ln(">ln</button>
+            <button type="button" data-insert="log10(">log10</button>
+            <button type="button" data-insert="log(x, ">log_b</button>
+            <button type="button" data-insert="exp(">exp</button>
+            <button type="button" data-insert="sqrt(">√</button>
+            <button type="button" data-insert="abs(">|x|</button>
+            <button type="button" data-insert="^">x^y</button>
+            <button type="button" data-insert="pi">π</button>
+          </div>
+        </div>
+
+        <div id="func-section">
+          <div class="field">
+            <label for="func-input">f(x) <span class="badge blue">Courbe 1</span></label>
+            <input id="func-input" type="text" value="sqrt(x - 1) / (x - 4)" placeholder="YARDJOUMA — ex: ln(x)" />
+          </div>
+          <div class="field">
+            <label for="func-input-2">g(x) (optionnel) <span class="badge red">Courbe 2</span></label>
+            <input id="func-input-2" type="text" value="" placeholder="YARDJOUMA — ex: sin(x)" />
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="xmin">x min</label>
+              <input id="xmin" type="number" value="-5" step="0.5" placeholder="YARDJOUMA" />
+            </div>
+            <div class="field">
+              <label for="xmax">x max</label>
+              <input id="xmax" type="number" value="10" step="0.5" placeholder="YARDJOUMA" />
+            </div>
+          </div>
+          <label class="checkbox-row">
+            <input type="checkbox" id="show-asymptotes" checked />
+            Afficher les asymptotes (V &amp; H)
+          </label>
+        </div>
+
+        <div id="param-inputs" style="display: none;">
+          <div class="field">
+            <label for="xt">x(t)</label>
+            <input id="xt" type="text" value="cos(t) + 0.5*cos(2*t)" placeholder="YARDJOUMA — x(t)" />
+          </div>
+          <div class="field">
+            <label for="yt">y(t)</label>
+            <input id="yt" type="text" value="sin(t) - 0.5*sin(2*t)" placeholder="YARDJOUMA — y(t)" />
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="tmin">t min</label>
+              <input id="tmin" type="number" value="0" step="0.1" placeholder="YARDJOUMA" />
+            </div>
+            <div class="field">
+              <label for="tmax">t max</label>
+              <input id="tmax" type="number" value="6.28" step="0.1" placeholder="YARDJOUMA" />
+            </div>
+          </div>
+          <div class="param-options">
+            <label class="checkbox-row"><input type="checkbox" id="opt-arc-length" checked /> Abscisse curviligne s(t)</label>
+            <label class="checkbox-row"><input type="checkbox" id="opt-radius" checked /> Rayon de courbure R(t)</label>
+            <label class="checkbox-row"><input type="checkbox" id="opt-evolute" /> Tracer la développée</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="samples">Échantillons</label>
+          <input id="samples" type="number" value="1200" min="200" step="100" placeholder="YARDJOUMA" />
+        </div>
+
+        <button id="plot-btn" type="button" class="primary-btn">Tracer &amp; analyser</button>
+
+        <section class="df-box">
+          <h2>Diagnostic D<sub>f</sub> &amp; Propriétés</h2>
+          <p id="df-summary">En attente de calcul.</p>
+          <ul id="df-details"></ul>
+        </section>
+      </aside>
+
+      <section class="chart-area">
+        <div id="chart"></div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
